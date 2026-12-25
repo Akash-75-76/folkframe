@@ -1,0 +1,83 @@
+:root {
+  --wash: #a9c8e8;
+  --paper: #eef5fc;
+  --ink: #14213d;
+  --soft: #3d4f73;
+  --rani: #b0125b;
+  --haldi: #ffc629;
+  --leaf: #14694b;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--wash); color: var(--ink); font: 400 1.0625rem/1.55 Mukta, sans-serif; }
+h1, h2, .brand { font-family: "Baloo 2 Variable", Mukta, sans-serif; line-height: 1.1; margin: 0; text-wrap: balance; }
+a { color: inherit; text-underline-offset: 3px; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--rani); outline-offset: 3px; }
+
+/* The toran: a festival border of triangles hanging across the top. */
+header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .7rem max(1.25rem, calc((100vw - 76rem) / 2)); background: var(--rani); color: #fff; position: relative; margin-bottom: 34px; }
+header::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 22px;
+  background: repeating-linear-gradient(90deg, var(--rani) 0 44px, var(--haldi) 44px 88px, var(--leaf) 88px 132px);
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / 44px 100%; -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / 44px 100%; }
+.brand { font-size: 1.7rem; font-weight: 800; }
+
+main { max-width: 76rem; margin: 0 auto; padding: 0 1.25rem; }
+.intro { margin: 0 0 1.5rem; }
+h1 { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 800; }
+.intro p { margin: .35rem 0 0; font-size: 1.15rem; color: var(--soft); }
+
+.studio { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
+.studio > * { min-width: 0; }
+.frame { background: #fff; border: 10px solid var(--ink); padding: clamp(.5rem, 2vw, 1.25rem); display: grid; place-items: center; }
+.frame.over { border-color: var(--rani); }
+.compare { position: relative; width: min(100%, calc(62vh * var(--ratio))); overflow: hidden; background: var(--paper); }
+.layer, .layer canvas, .layer img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.photo { clip-path: inset(0 calc(100% - var(--cut)) 0 0); }
+.busy .layer:not(.photo) { opacity: .55; transition: opacity .2s; }
+.line { position: absolute; top: 0; bottom: 0; left: var(--cut); width: 3px; margin-left: -1.5px; background: #fff; box-shadow: 0 0 0 1px #14213d66; pointer-events: none; }
+.knob { position: absolute; top: 50%; left: 50%; width: 34px; height: 34px; translate: -50% -50%; rotate: 45deg; background: var(--haldi); border: 3px solid var(--ink); }
+.compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.compare:has(input:focus-visible) { outline: 3px solid var(--rani); outline-offset: 3px; }
+
+.status { margin: .9rem 0 .2rem; min-height: 1.6em; font-weight: 600; }
+.status.bad { color: #8d0f1f; }
+progress { width: 100%; height: 10px; accent-color: var(--rani); }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-top: .6rem; }
+.actions button:not(.link) { min-height: 48px; padding: .5rem 1.25rem; border: 2px solid var(--ink); background: #fff; font-weight: 600; cursor: pointer; }
+.actions .main { background: var(--rani) !important; border-color: var(--rani) !important; color: #fff; }
+.actions button:disabled { opacity: .5; cursor: default; }
+.or { color: var(--soft); }
+.link { background: none; border: 0; padding: .6rem .35rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-weight: 600; color: var(--ink); }
+
+.panel { background: var(--paper); padding: 1.25rem; }
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .25rem 1rem; }
+.panel h2 { font-size: 1.45rem; font-weight: 700; }
+.styles { list-style: none; margin: .75rem 0 1.25rem; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+.swatch { width: 100%; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; font-weight: 600; line-height: 1.25; }
+.swatch img, .plus { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; display: block; margin-bottom: .3rem; border: 3px solid #fff; }
+.swatch.on img { border-color: var(--rani); outline: 3px solid var(--rani); }
+.swatch.on span { color: var(--rani); }
+.plus { display: grid; place-items: center; font-size: 2.2rem; border: 3px dashed var(--soft); color: var(--soft); }
+.dial { display: block; margin-bottom: 1rem; font-weight: 600; }
+.dial input { width: 100%; accent-color: var(--rani); height: 32px; margin: 0; }
+.switch { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; cursor: pointer; font-weight: 600; }
+.switch input, .sizes input { width: 20px; height: 20px; accent-color: var(--rani); margin: 0; }
+.row { display: flex; }
+.sizes { border: 0; padding: 0; margin: .5rem 0 0; display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.sizes legend { font-weight: 600; padding: 0; }
+.sizes label { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; cursor: pointer; }
+
+.how { max-width: 44rem; margin: 3.5rem 0 0; }
+.how h2 { font-size: 1.8rem; font-weight: 700; }
+footer { max-width: 76rem; margin: 3rem auto 0; padding: 1.25rem; border-top: 2px solid var(--ink); }
+
+@media (max-width: 860px) {
+  .studio { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .frame { border-width: 6px; }
+  .compare { width: min(100%, calc(46vh * var(--ratio))); }
+  .panel { margin: 0 -1.25rem; }
+  .styles { display: flex; overflow-x: auto; margin-inline: -1.25rem; padding: 4px 1.25rem .5rem; scroll-snap-type: x proximity; }
+  .styles li { flex: 0 0 104px; scroll-snap-align: start; scroll-margin-left: 1.25rem; }
+  .actions button:not(.link) { flex: 1 1 9rem; }
+}
+@media (min-width: 861px) { .wall { position: sticky; top: 1rem; } }
